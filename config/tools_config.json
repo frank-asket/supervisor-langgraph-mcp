@@ -1,0 +1,42 @@
+{
+  "agents": ["metrics", "logs"],
+  "default_agent": "metrics",
+  "tools": [
+    {
+      "name": "query_metrics",
+      "type": "custom",
+      "function": "query_metrics",
+      "enabled": true,
+      "agent": "metrics"
+    },
+    {
+      "name": "list_metric_names",
+      "type": "custom",
+      "function": "list_metric_names",
+      "enabled": true,
+      "agent": "metrics"
+    },
+    {
+      "name": "search_logs",
+      "type": "custom",
+      "function": "search_logs",
+      "enabled": true,
+      "agent": "logs"
+    }
+  ],
+  "mcp_servers": {
+    "metrics-mcp": {
+      "url": "http://127.0.0.1:8000/mcp",
+      "type": "http",
+      "enabled": false,
+      "agent": "metrics"
+    },
+    "logs-mcp": {
+      "url": "https://example.com/mcp/v1/",
+      "type": "http",
+      "enabled": false,
+      "agent": "logs",
+      "headers": { "Authorization": "Bearer ${LOGS_MCP_TOKEN}" }
+    }
+  }
+}
